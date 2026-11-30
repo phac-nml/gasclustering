@@ -8,7 +8,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet1.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet1.json"
                 outdir = "results"
 
                 pd_distm = "scaled"
@@ -94,7 +94,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_thresholds = "2,1,0"
@@ -162,7 +162,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_thresholds = "2,1,0"
@@ -202,7 +202,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_thresholds = "2,1,0"
@@ -242,14 +242,14 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-tabs.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-tabs.json"
                 outdir = "results"
             }
         }
 
         then {
             assert workflow.failed
-            assert workflow.stdout.contains("ERROR ~ ERROR: Validation of 'input' file failed!")
+            assert workflow.stdout.contains("ERROR ~ Validation of pipeline parameters failed!")
         }
     }
 
@@ -258,7 +258,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_delimiter = '-'
@@ -275,7 +275,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_delimiter = ';'
@@ -284,7 +284,7 @@ nextflow_pipeline {
 
         then {
             assert workflow.failed
-            assert workflow.stderr.contains('* --gm_delimiter: string [;] does not match pattern ^[A-Fa-f0-9\\._-]+$ (;)')
+            assert workflow.stderr.contains('* --gm_delimiter (;): ";" does not match regular expression [^[A-Fa-f0-9\\._-]+$]')
         }
     }
 
@@ -293,7 +293,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-no-metadata.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-no-metadata.json"
                 outdir = "results"
 
                 pd_distm = "scaled"
@@ -365,7 +365,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-little-metadata.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-little-metadata.json"
                 outdir = "results"
 
                 pd_distm = "scaled"
@@ -440,7 +440,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-mismatched-ids.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-mismatched-ids.json"
                 outdir = "results"
 
                 pd_distm = "scaled"
@@ -520,7 +520,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-partial-mismatched-ids.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-partial-mismatched-ids.json"
                 outdir = "results"
 
                 pd_distm = "scaled"
@@ -600,7 +600,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-addsamplename.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-addsamplename.json"
                 outdir = "results"
 
                 pd_distm = "scaled"
@@ -666,7 +666,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-batchsize.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-batchsize.json"
                 outdir = "results"
                 batch_size = 1
             }
@@ -701,7 +701,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-samplename.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-samplename.json"
                 outdir = "results"
                 gm_thresholds = "10"
 
@@ -743,7 +743,7 @@ nextflow_pipeline {
 
         when{
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-samplename.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-samplename.json"
                 outdir = "results"
                 gm_thresholds = "10"
 
@@ -782,7 +782,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet1.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet1.json"
                 outdir = "results"
 
                 pd_distm = "scaled"
@@ -837,7 +837,7 @@ nextflow_pipeline {
         // When the gas mcluster parameter (--sort_matrix) is used the clusters will always output the same clusters, regardless of samplesheet
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-sample-order-fix.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-sample-order-fix.json"
                 outdir = "results"
 
                 pd_distm = "hamming"

@@ -3,6 +3,13 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## In progress
+
+### `Changed`
+
+- Migrated nf-validation to nf-schema for parameter validation. [PR #78](https://github.com/phac-nml/gasclustering/pull/78)
+- Set minimum Nextflow version to 25.10.0 (requirement of nf-schema [2.7.2](https://nextflow-io.github.io/nf-schema/2.7.2/)). [PR #78](https://github.com/phac-nml/gasclustering/pull/78)
+
 ## [0.8.3] - 2026-02-11
 
 ### `Updated`
@@ -144,6 +151,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.4.0] - 2024-11-07
 
 - Added the ability to include a `sample_name` column in the input samplesheet.csv. Allows for compatibility with IRIDA-Next input configuration.
+
   - `sample_name` special characters (non-alphanumeric with exception of "_" and ".") will be replaced with `"_"`
   - If no `sample_name` is supplied in the column `sample` will be used
   - To avoid repeat values for `sample_name` all `sample_name` values will be suffixed with the unique `sample` value from the input file

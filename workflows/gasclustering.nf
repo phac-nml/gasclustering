@@ -4,7 +4,7 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 
-include { paramsSummaryLog; paramsSummaryMap; fromSamplesheet  } from 'plugin/nf-validation'
+include { paramsSummaryMap; paramsSummaryLog; samplesheetToList } from 'plugin/nf-schema'
 
 def logo = NfcoreTemplate.logo(workflow, params.monochrome_logs)
 def citation = '\n' + WorkflowMain.citation(workflow) + '\n'
@@ -79,10 +79,10 @@ workflow GASCLUSTERING {
 
     // Create a new channel of metadata from a sample sheet
     // NB: `input` corresponds to `params.input` and associated sample sheet schema
-    pre_input = Channel.fromSamplesheet("input")
+    pre_input = Channel.fromList(samplesheetToList(params.input, "assets/schema_input.json"))
 
     // and remove non-alphanumeric characters in sample_names (meta.id), whilst also correcting for duplicate sample_names (meta.id)
-    .map { meta, mlst_file ->
+    .map { meta, mlst_path ->
             uniqueMLST = true
             if (!meta.id) {
                 meta.id = meta.irida_id
@@ -94,7 +94,7 @@ workflow GASCLUSTERING {
             while (processedIDs.contains(meta.id)) {
                 meta.id = "${meta.id}_${meta.irida_id}"
             }
-
+            def mlst_file = file(mlst_path)
             // Check if the MLST file is unique
             if (processedMLST.contains(mlst_file.baseName)) {
                 uniqueMLST = false

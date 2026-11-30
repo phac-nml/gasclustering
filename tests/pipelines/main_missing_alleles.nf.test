@@ -8,7 +8,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-missing.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-missing.json"
                 outdir = "results"
 
                 gm_thresholds = "1"
@@ -44,7 +44,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-missing.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-missing.json"
                 outdir = "results"
 
                 gm_thresholds = "1"
@@ -81,7 +81,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-missing.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-missing.json"
                 outdir = "results"
 
                 gm_thresholds = "1"
@@ -116,7 +116,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-more-missing.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-more-missing.json"
                 outdir = "results"
 
                 gm_thresholds = "1"
@@ -150,7 +150,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-more-missing.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-more-missing.json"
                 outdir = "results"
 
                 gm_thresholds = "1"
@@ -185,7 +185,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-missing.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-missing.json"
                 outdir = "results"
 
                 pd_columns = "./no-exist"
@@ -194,7 +194,7 @@ nextflow_pipeline {
 
         then {
             assert workflow.failed
-            assert workflow.stderr.contains("* --pd_columns: the file or directory './no-exist' does not exist.")
+            assert workflow.stderr.contains('* --pd_columns (./no-exist): the file or directory \'./no-exist\' does not exist')
         }
     }
 
@@ -203,7 +203,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-missing.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-missing.json"
                 outdir = "results"
 
                 gm_thresholds = "0"
@@ -245,7 +245,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-missing.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-missing.json"
                 outdir = "results"
 
                 gm_thresholds = "0"
@@ -287,7 +287,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-missing.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hash-missing.json"
                 outdir = "results"
 
                 gm_thresholds = "0"
