@@ -82,25 +82,22 @@ workflow GASCLUSTERING {
     // NB: `input` corresponds to `params.input` and associated sample sheet schema
     pre_input = Channel.fromList(samplesheetToList(params.input, "assets/schema_input.json"))
 
-    .map { meta, mlst_path ->
+    // Cast all the metadata to strings:
+    // This is to fix a bug with loading CSV sample sheets with nf-schema.
+    // Must be done before ID replacement below.
+    convert_to_string = ["irida_id", "id"] + (1..METADATA_ROW_COUNT).collect() { n -> return "metadata_${n}".toString() }
 
-        // This prevents empty metadata from being converted to the "[]" string,
-        // which causes problems when correcting IDs below.
-        convert_to_string = ["irida_id", "id"] + (1..METADATA_ROW_COUNT).collect() { n ->
-            return "metadata_${n}"
-        }
-
+    pre_input = pre_input.map { meta, mlst_path ->
         // for each key:
         //   if key is one to convert:
-        //     if value for key exists (not null):
+        //     if value for key exists (not null and not []):
         //       convert to string
-        //     else (null):
-        //       convert to empty string ("")
+        //     else (null or []):
+        //       convert to empty string ("") (prevents nulls and [] from being converted incorrectly)
         //   else:
         //     leave unchanged
-
         meta = meta.collectEntries([:]){ key, value ->
-            convert_to_string.contains(key) ? (meta[key] ? [key, value.toString()] : [key, ""]) : [key, value]
+            convert_to_string.contains(key) ? ((meta[key] != null && !(meta[key] instanceof java.util.List)) ? [key, value.toString()] : [key, ""]) : [key, value]
         }
 
         tuple(meta, mlst_path)
