@@ -12,4 +12,3 @@ testing*
 bin/
 assets/ArborView.html
 tests/data/**/*.tsv
-assets/samplesheet.json
