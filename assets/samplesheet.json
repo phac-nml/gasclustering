@@ -1,0 +1,14 @@
+[
+    {
+        "sample": "sample1",
+        "mlst_alleles": "https://raw.githubusercontent.com/phac-nml/gasclustering/dev/tests/data/reports/sample1.mlst.json"
+    },
+    {
+        "sample": "sample2",
+        "mlst_alleles": "https://raw.githubusercontent.com/phac-nml/gasclustering/dev/tests/data/reports/sample2.mlst.json"
+    },
+    {
+        "sample": "sample3",
+        "mlst_alleles": "https://raw.githubusercontent.com/phac-nml/gasclustering/dev/tests/data/reports/sample3.mlst.json"
+    }
+]

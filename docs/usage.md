@@ -37,7 +37,7 @@ An [example samplesheet](../assets/samplesheet.csv) has been provided with the p
 
 `gasclustering` accepts the [IRIDA-Next](https://github.com/phac-nml/irida-next) format for samplesheets which contain the following columns: `sample`, `sample_name`, `mlst_alleles`, `metadata_1`, `metadata_2`, ..., `metadata_24`. The `sample` IDs within a samplesheet should be unique. All other columns outside of the listed above will be ignored.
 
-A final samplesheet file consisting of both single- and paired-end data may look something like the one below.
+A final samplesheet, comma-separated file with 3 columns, and a header row as shown in the examples below OR a JSON-formatted file. The csv-file can consist of both single- and paired-end data.
 
 ````console
 
@@ -48,14 +48,44 @@ SAMPLE2,S2,sample2.mlst.json.gz,USA,2024,,,,,,,,,,,,,,,,,,,,,,
 SAMPLE3, ,sample3.mlst.subtyping.json.gz,Canada,2021,,,,,,,,,,,,,,,,,,,,,,
 ````
 
-| Column                        | Description                                                                                                                                                                                                                                                                                                                      |
+The JSON fortmatted input:
+
+```json
+[
+  {
+    "sample": "sample1",
+    "sample_name": "S1",
+    "mlst_alleles": "sample1.mlst.json",
+    "metadata_1": "meta_1",
+    ...
+    "metadata_24": "meta_24"
+  },
+  {
+    "sample": "sample2",
+    "sample_name": "S2",
+    "mlst_alleles": "sample2.mlst.json",
+    "metadata_1": "meta_1",
+    ...
+    "metadata_24": "meta_24"
+  },
+  {
+    "sample": "sample3",
+    "mlst_alleles": "sample3.mlst.json",
+    "metadata_1": "meta_1",
+    ...
+    "metadata_24": "meta_24"
+  }
+]
+```
+
+| Column/Key                    | Description                                                                                                                                                                                                                                                                                                                      |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sample`                      | Custom sample name. Samples should be unique within a samplesheet.                                                                                                                                                                                                                                                               |
 | `sample_name`                 | Sample name used in outputs (filenames and sample names)                                                                                                                                                                                                                                                                         |
 | `mlst_alleles`                | Full path to an MLST JSON file describing the loci/alleles for the sample against some MLST scheme. A way to generate this file is via [locidex](https://github.com/phac-nml/locidex). File can optionally be gzipped and must have the extension ".mlst.json", ".mlst.subtyping.json" (or with an additional ".gz" if gzipped). |
 | `metadata_1` to `metadata_24` | Optional metadata values to integrate into the final visualization.                                                                                                                                                                                                                                                              |
 
-An [example samplesheet](../tests/data/samplesheets/samplesheet-addsamplename.csv) has been provided with the pipeline.
+An [example samplesheet](../tests/data/samplesheets/samplesheet-addsamplename.csv) and an [example JSON sample sheet](../assets/samplesheet.json) has been provided with the pipeline.
 
 ## Running the pipeline
 

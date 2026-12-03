@@ -1,0 +1,27 @@
+[
+  {
+    "sample": "sample1",
+    "sample_name": "sampleX",
+    "mlst_alleles": "https://raw.githubusercontent.com/phac-nml/gasclustering/dev/tests/data/reports/mlst-duplicates/sample1.mlst.json"
+  },
+  {
+    "sample": "sample2",
+    "sample_name": "sampleX",
+    "mlst_alleles": "https://raw.githubusercontent.com/phac-nml/gasclustering/dev/tests/data/reports/mlst-duplicates/sample1.mlst.json"
+  },
+  {
+    "sample": "sample3",
+    "sample_name": "sampleY",
+    "mlst_alleles": "https://raw.githubusercontent.com/phac-nml/gasclustering/dev/tests/data/reports/mlst-duplicates/sample3.mlst.json"
+  },
+  {
+    "sample": "sample4",
+    "sample_name": "sampleZ",
+    "mlst_alleles": "https://raw.githubusercontent.com/phac-nml/gasclustering/dev/tests/data/reports/mlst-duplicates/sample4.mlst.json"
+  },
+  {
+    "sample": "sample5",
+    "sample_name": "sampleP",
+    "mlst_alleles": "https://raw.githubusercontent.com/phac-nml/gasclustering/dev/tests/data/reports/mlst-duplicates/sample4.mlst.json"
+  }
+]

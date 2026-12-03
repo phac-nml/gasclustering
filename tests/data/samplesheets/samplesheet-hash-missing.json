@@ -1,0 +1,38 @@
+[
+  {
+    "sample": "sample1",
+    "mlst_alleles": "https://raw.githubusercontent.com/phac-nml/gasclustering/dev/tests/data/reports/case-hash-missing/sample1.mlst.subtyping.json",
+    "metadata_1": "",
+    "metadata_2": "",
+    "metadata_3": "",
+    "metadata_4": "",
+    "metadata_5": "",
+    "metadata_6": "",
+    "metadata_7": "",
+    "metadata_8": ""
+  },
+  {
+    "sample": "sample2",
+    "mlst_alleles": "https://raw.githubusercontent.com/phac-nml/gasclustering/dev/tests/data/reports/case-hash-missing/sample2.mlst.subtyping.json",
+    "metadata_1": "",
+    "metadata_2": "",
+    "metadata_3": "",
+    "metadata_4": "",
+    "metadata_5": "",
+    "metadata_6": "",
+    "metadata_7": "",
+    "metadata_8": ""
+  },
+  {
+    "sample": "sample3",
+    "mlst_alleles": "https://raw.githubusercontent.com/phac-nml/gasclustering/dev/tests/data/reports/case-hash-missing/sample3.mlst.subtyping.json",
+    "metadata_1": "",
+    "metadata_2": "",
+    "metadata_3": "",
+    "metadata_4": "",
+    "metadata_5": "",
+    "metadata_6": "",
+    "metadata_7": "",
+    "metadata_8": ""
+  }
+]

@@ -4,7 +4,7 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 
-include { paramsSummaryLog; paramsSummaryMap; fromSamplesheet  } from 'plugin/nf-validation'
+include { paramsSummaryMap; paramsSummaryLog; samplesheetToList } from 'plugin/nf-schema'
 
 def logo = NfcoreTemplate.logo(workflow, params.monochrome_logs)
 def citation = '\n' + WorkflowMain.citation(workflow) + '\n'
@@ -71,6 +71,7 @@ def prepareFilePath(String filep){
 
 workflow GASCLUSTERING {
     SAMPLE_HEADER = "sample"
+    METADATA_ROW_COUNT = 24
     ch_versions = Channel.empty()
 
     // Track processed IDs and MLST files
@@ -79,29 +80,53 @@ workflow GASCLUSTERING {
 
     // Create a new channel of metadata from a sample sheet
     // NB: `input` corresponds to `params.input` and associated sample sheet schema
-    pre_input = Channel.fromSamplesheet("input")
+    pre_input = Channel.fromList(samplesheetToList(params.input, "assets/schema_input.json"))
+
+    // Cast all the metadata to strings:
+    // This is to fix a bug with loading CSV sample sheets with nf-schema.
+    // Must be done before ID replacement below.
+    convert_to_string = ["irida_id", "id"] + (1..METADATA_ROW_COUNT).collect() { n -> return "metadata_${n}".toString() }
+
+    pre_input = pre_input.map { meta, mlst_path ->
+        // for each key:
+        //   if key is one to convert:
+        //     if value for key exists (not null and not []):
+        //       convert to string
+        //     else (null or []):
+        //       convert to empty string ("") (prevents nulls and [] from being converted incorrectly)
+        //   else:
+        //     leave unchanged
+        meta = meta.collectEntries([:]){ key, value ->
+            convert_to_string.contains(key) ? ((meta[key] != null && !(meta[key] instanceof java.util.List)) ? [key, value.toString()] : [key, ""]) : [key, value]
+        }
+
+        tuple(meta, mlst_path)
+    }
 
     // and remove non-alphanumeric characters in sample_names (meta.id), whilst also correcting for duplicate sample_names (meta.id)
-    .map { meta, mlst_file ->
-            uniqueMLST = true
-            if (!meta.id) {
+    .map { meta, mlst_path ->
+
+            if (!meta.id || meta.id.toString() == "") {
                 meta.id = meta.irida_id
-            } else {
-                // Non-alphanumeric characters (excluding _,-,.) will be replaced with "_"
-                meta.id = meta.id.replaceAll(/[^A-Za-z0-9_.\-]/, '_')
             }
+
+            // Non-alphanumeric characters (excluding _,-,.) will be replaced with "_"
+            meta.id = meta.id.replaceAll(/[^A-Za-z0-9_.\-]/, '_')
+
             // Ensure ID is unique by appending meta.irida_id if needed
             while (processedIDs.contains(meta.id)) {
                 meta.id = "${meta.id}_${meta.irida_id}"
             }
+            // Add the ID to the set of processed IDs
+            processedIDs << meta.id
 
+            // Check if the MLST file is unique
+            uniqueMLST = true
+            def mlst_file = file(mlst_path)
             // Check if the MLST file is unique
             if (processedMLST.contains(mlst_file.baseName)) {
                 uniqueMLST = false
             }
-
-            // Add the ID to the set of processed IDs
-            processedIDs << meta.id
             processedMLST << mlst_file.baseName
 
             tuple(meta, mlst_file, uniqueMLST)}.loadIridaSampleIds()

@@ -8,7 +8,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_thresholds = null
@@ -17,7 +17,7 @@ nextflow_pipeline {
 
         then {
             assert workflow.failed
-            assert workflow.stdout.contains("ERROR ~ --gm_thresholds null: Cannot pass null or empty string")
+            assert workflow.stdout.join("\n").contains("ERROR ~ Ambiguous method overloading")
         }
     }
 
@@ -26,7 +26,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_thresholds = ""
@@ -35,7 +35,7 @@ nextflow_pipeline {
 
         then {
             assert workflow.failed
-            assert workflow.stdout.contains("ERROR ~ --gm_thresholds : Cannot pass null or empty string")
+            assert workflow.stdout.contains('ERROR ~ Validation of pipeline parameters failed!')
         }
     }
 
@@ -44,7 +44,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_thresholds = "-1"
@@ -53,7 +53,7 @@ nextflow_pipeline {
 
         then {
             assert workflow.failed
-            assert workflow.stderr.contains('* --gm_thresholds: string [-1] does not match pattern ^(\\d+(\\.\\d+)?,)*\\d+(\\.\\d+)?$ (-1)')
+            assert workflow.stderr.contains('* --gm_thresholds (-1): "-1" does not match regular expression ^(\\d+(\\.\\d+)?,)*\\d+(\\.\\d+)?$')
         }
     }
 
@@ -62,7 +62,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_thresholds = "200,50"
@@ -82,7 +82,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_thresholds = "2,0.5"
@@ -102,7 +102,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_thresholds = "0"
@@ -141,7 +141,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_thresholds = "1"
@@ -180,7 +180,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_thresholds = "2"
@@ -216,7 +216,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_thresholds = "3"
@@ -252,7 +252,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_thresholds = "0,0"
@@ -270,7 +270,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_thresholds = "1,0"
@@ -306,7 +306,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.csv"
+                input = "$baseDir/tests/data/samplesheets/samplesheet-hamming.json"
                 outdir = "results"
 
                 gm_thresholds = "3,2"
