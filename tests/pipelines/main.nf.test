@@ -296,7 +296,7 @@ nextflow_pipeline {
 
         then {
             assert workflow.failed
-            assert workflow.stderr.contains('* --gm_delimiter (;): ";" does not match regular expression [^[A-Fa-f0-9\\._-]+$]')
+            assert workflow.stderr.contains('* --gm_delimiter (;): ";" does not match regular expression ^[A-Fa-f0-9\\._-]+$')
         }
     }
 
